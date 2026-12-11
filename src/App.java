@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 import algorithms.FCFS;
 import algorithms.SJF;
+import algorithms.RoundRobin;
 import algorithms.NonPreemptivePriority;
 import algorithms.Scheduler;
 import model.CpuProcess;
@@ -49,8 +50,11 @@ public class App {
                         System.out.println("SRTF is not available yet.\n");
                         continue;
                     case 4:
-                        System.out.println("Round Robin is not available yet.\n");
-                        continue;
+                        algorithmName = "Round Robin";
+                        System.out.print("Enter Time quantum: ");
+                        int quantum = scanner.nextInt();
+                        scheduler = new RoundRobin(quantum);
+                        break;
                     case 5:
                         algorithmName = "Non-Preemptive Priority";
                         scheduler = new NonPreemptivePriority();
