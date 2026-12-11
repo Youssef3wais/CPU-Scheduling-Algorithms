@@ -7,8 +7,12 @@ import model.SchedulingResult;
 public class OutputHandler {
 
     public void displayResult(SchedulingResult result) {
+        displayResult(result, "FCFS");
+    }
 
-        System.out.println("\n========== FCFS Scheduling Results ==========\n");
+    public void displayResult(SchedulingResult result, String algorithmName) {
+
+        System.out.println("\n========== " + algorithmName + " Scheduling Results ==========\n");
 
         displayGanttChart(result);
 
