@@ -9,7 +9,7 @@ import model.GanttChartEntry;
 import model.SchedulingResult;
 import service.SchedulingMetrics;
 
-public class SJF implements  Scheduler{
+public class SJF implements Scheduler{
     @Override
     public SchedulingResult schedule(List<CpuProcess> processes) {
         if (processes == null || processes.isEmpty()) {
