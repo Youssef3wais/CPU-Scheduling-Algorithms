@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import algorithms.FCFS;
+import algorithms.SJF;
 import algorithms.NonPreemptivePriority;
 import algorithms.Scheduler;
 import model.CpuProcess;
@@ -41,8 +42,9 @@ public class App {
                         scheduler = new FCFS();
                         break;
                     case 2:
-                        System.out.println("SJF is not available yet.\n");
-                        continue;
+                        algorithmName = "SJF";
+                        scheduler = new SJF();
+                        break;
                     case 3:
                         System.out.println("SRTF is not available yet.\n");
                         continue;
