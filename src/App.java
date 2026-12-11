@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import algorithms.FCFS;
+import algorithms.NonPreemptivePriority;
 import algorithms.Scheduler;
 import model.CpuProcess;
 import model.SchedulingResult;
@@ -16,11 +17,11 @@ public class App {
             OutputHandler outputHandler = new OutputHandler();
 
             System.out.println("===== CPU Scheduling Simulator =====");
-            System.out.println("Selected Algorithm: FCFS\n");
+            System.out.println("Selected Algorithm: NonPreemptivePriority\n");
 
-            List<CpuProcess> processes = inputHandler.readProcesses(false);
+            List<CpuProcess> processes = inputHandler.readProcesses(true);
 
-            Scheduler scheduler = new FCFS();
+            Scheduler scheduler = new NonPreemptivePriority();
 
             SchedulingResult result = scheduler.schedule(processes);
 

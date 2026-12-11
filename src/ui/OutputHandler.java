@@ -29,9 +29,7 @@ public class OutputHandler {
 
         for (GanttChartEntry entry : result.ganttChart()) {
 
-            String processName = entry.isIdle()
-                    ? "IDLE"
-                    : "P" + entry.getProcessId();
+            String processName = entry.isIdle() ? "IDLE" : "P" + entry.getProcessId();
 
             System.out.printf(
                     "| %-6s ",
