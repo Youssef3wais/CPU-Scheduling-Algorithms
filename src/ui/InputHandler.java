@@ -58,6 +58,7 @@ public class InputHandler {
         while (true) {
 
             System.out.print(message);
+            System.out.flush();
 
             if (scanner.hasNextInt()) {
                 return scanner.nextInt();
@@ -68,7 +69,7 @@ public class InputHandler {
         }
     }
 
-    private int readPositiveInt(String message) {
+    public int readPositiveInt(String message) {
 
         while (true) {
 

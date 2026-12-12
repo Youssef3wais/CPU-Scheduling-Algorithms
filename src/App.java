@@ -3,11 +3,14 @@ import java.util.Scanner;
 
 import algorithms.FCFS;
 import algorithms.SJF;
+import algorithms.SRTF;
 import algorithms.RoundRobin;
 import algorithms.NonPreemptivePriority;
+import algorithms.PreemptivePriority;
 import algorithms.Scheduler;
 import model.CpuProcess;
 import model.SchedulingResult;
+import service.SchedulingMetrics;
 import ui.InputHandler;
 import ui.OutputHandler;
 
@@ -43,16 +46,19 @@ public class App {
                         scheduler = new FCFS();
                         break;
                     case 2:
-                        algorithmName = "SJF";
+                        algorithmName = "Shortest Job First (SJF)";
                         scheduler = new SJF();
                         break;
                     case 3:
-                        System.out.println("SRTF is not available yet.\n");
-                        continue;
+                        algorithmName = "Shortest Remaining Time First (SRTF)";
+                        scheduler = processes -> SchedulingMetrics.calculate(
+                                processes,
+                                new SRTF().schedule(processes)
+                        );
+                        break;
                     case 4:
                         algorithmName = "Round Robin";
-                        System.out.print("Enter Time quantum: ");
-                        int quantum = scanner.nextInt();
+                        int quantum = inputHandler.readPositiveInt("Enter time quantum: ");
                         scheduler = new RoundRobin(quantum);
                         break;
                     case 5:
@@ -61,8 +67,10 @@ public class App {
                         requiresPriority = true;
                         break;
                     case 6:
-                        System.out.println("Preemptive Priority is not available yet.\n");
-                        continue;
+                        algorithmName = "Preemptive Priority";
+                        scheduler = new PreemptivePriority();
+                        requiresPriority = true;
+                        break;
                     default:
                         throw new IllegalStateException("Unexpected menu choice: " + choice);
                 }
@@ -85,6 +93,7 @@ public class App {
         System.out.println("6. Preemptive Priority");
         System.out.println("0. Exit");
         System.out.print("Enter your choice: ");
+        System.out.flush();
     }
 
     private static int readMenuChoice(Scanner scanner) {

@@ -1,6 +1,6 @@
 # CPU Scheduling Algorithms
 
-A Java console application for entering CPU processes and calculating scheduling results. The entry point presents a menu for selecting one of six scheduling algorithms. FCFS and non-preemptive priority are connected to scheduler implementations; selections for placeholder algorithms are reported as unavailable.
+A Java console application for entering CPU processes and calculating scheduling results. The entry point presents a menu for selecting any of the six implemented scheduling algorithms.
 
 The program accepts process arrival times and burst times, produces a Gantt chart, calculates completion, turnaround, and waiting times for every process, and prints the average turnaround and waiting times.
 
@@ -22,13 +22,13 @@ The program accepts process arrival times and burst times, produces a Gantt char
 | Algorithm | Source class | Status |
 | --- | --- | --- |
 | First-Come, First-Served (FCFS) | `algorithms.FCFS` | Implemented |
-| Shortest Job First (SJF) | `algorithms.SJF` | Placeholder |
-| Shortest Remaining Time First (SRTF) | `algorithms.SRTF` | Placeholder |
-| Round Robin | `algorithms.RoundRobin` | Placeholder |
+| Shortest Job First (SJF) | `algorithms.SJF` | Implemented |
+| Shortest Remaining Time First (SRTF) | `algorithms.SRTF` | Implemented |
+| Round Robin | `algorithms.RoundRobin` | Implemented |
 | Non-preemptive Priority | `algorithms.NonPreemptivePriority` | Implemented |
-| Preemptive Priority | `algorithms.PreemptivePriority` | Placeholder |
+| Preemptive Priority | `algorithms.PreemptivePriority` | Implemented |
 
-The placeholder classes are intentionally not yet scheduling implementations. The menu lists all six algorithms, but currently reports SJF, SRTF, Round Robin, and preemptive priority as unavailable.
+The menu supports all six algorithms. Round Robin prompts for a time quantum, and both priority algorithms request a priority for each process. SRTF returns Gantt chart entries, which `App` passes to `SchedulingMetrics` to produce the common result format.
 
 ## FCFS Behavior
 
@@ -102,11 +102,11 @@ CPU Scheduling Algorithms/
 |   |-- algorithms/
 |   |   |-- Scheduler.java               # Scheduling interface
 |   |   |-- FCFS.java                    # Implemented FCFS scheduler
-|   |   |-- SJF.java                     # Placeholder
-|   |   |-- SRTF.java                    # Placeholder
-|   |   |-- RoundRobin.java              # Placeholder
+|   |   |-- SJF.java                     # SJF scheduler
+|   |   |-- SRTF.java                    # SRTF scheduler
+|   |   |-- RoundRobin.java              # Round Robin scheduler
 |   |   |-- NonPreemptivePriority.java   # Non-preemptive Priority scheduler
-|   |   `-- PreemptivePriority.java      # Placeholder
+|   |   `-- PreemptivePriority.java      # Preemptive Priority scheduler
 |   |-- model/
 |   |   |-- CpuProcess.java              # Process ID, arrival, burst, priority
 |   |   |-- GanttChartEntry.java         # Execution or idle interval
@@ -130,7 +130,7 @@ The source root is `src`, compiled output is written to `bin`, and external JAR 
 
 ### `App`
 
-Creates the algorithm-selection menu, reads the process list for available schedulers, invokes the selected scheduler, and displays the returned `SchedulingResult`. Placeholder selections display an unavailable message and return to the menu.
+Creates the algorithm-selection menu, reads process and algorithm-specific input, invokes the selected scheduler, and displays the returned `SchedulingResult`.
 
 ### `Scheduler`
 
@@ -244,7 +244,7 @@ java -cp bin App
 - CPU idle gaps are included in the Gantt chart.
 - FCFS ignores priority.
 - FCFS is non-preemptive: each process runs for its complete burst time once scheduled.
-- The menu can select FCFS and non-preemptive priority; placeholder algorithms are reported as unavailable.
+- The menu can select all six implemented algorithms.
 
 ## Validation and Error Handling
 
@@ -257,4 +257,4 @@ java -cp bin App
 
 ## Future Development
 
-The next implementation work is to complete the placeholder algorithms and integrate them through `Scheduler`. The menu in `App` already lists all six choices and can be extended to invoke each completed scheduler, requesting a time quantum or priority input where required.
+All six scheduling algorithms are available from the menu. Future work can focus on extending the simulator with additional scheduling policies or interface improvements.
